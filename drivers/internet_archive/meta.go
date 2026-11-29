@@ -7,8 +7,8 @@ import (
 
 type Addition struct {
 	driver.RootPath
-	Identifier string `json:"identifier" required:"true" help:"Internet Archive Item Identifier (e.g., from archive.org/details/IDENTIFIER)"`
-	EnableZipBrowsing bool `json:"enable_zip_browsing" default:"true" help:"Enable browsing contents of ZIP files"`
+	Identifier        string `json:"identifier" required:"true" help:"Internet Archive Item Identifier (e.g., from archive.org/details/IDENTIFIER)"`
+	EnableZipBrowsing bool   `json:"enable_zip_browsing" default:"true" help:"Enable browsing contents of ZIP files"`
 }
 
 var config = driver.Config{
@@ -17,7 +17,7 @@ var config = driver.Config{
 	OnlyLocal:         false,
 	OnlyProxy:         false, // Allows 302 Redirect
 	NoCache:           false,
-	NoUpload:          true,  // Internet Archive (without S3 auth) is Read-Only
+	NoUpload:          true, // Internet Archive (without S3 auth) is Read-Only
 	NeedMs:            false,
 	DefaultRoot:       "/",
 	CheckStatus:       false,

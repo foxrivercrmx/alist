@@ -209,7 +209,7 @@ func (d *InternetArchive) parseZipListingHTML(html []byte, zipName, currentPath 
 
 	for _, match := range matches {
 		if len(match) < 4 {
-		continue // incomplete: full, name, timestamp, size
+			continue // incomplete: full, name, timestamp, size
 		}
 
 		name := match[1]
