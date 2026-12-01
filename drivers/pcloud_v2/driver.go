@@ -3,6 +3,7 @@ package pcloud_v2
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"strings"
 
 	"github.com/alist-org/alist/v3/internal/driver"
@@ -115,6 +116,26 @@ func (d *PCloudV2) Link(ctx context.Context, file model.Obj, args model.LinkArgs
 		return nil, fmt.Errorf("invalid file id %q", file.GetID())
 	}
 
+	// Jika DownProxyUrl (External Worker) diisi di UI AList, delegasikan /getfilelink ke Worker
+	if strings.TrimSpace(d.DownProxyUrl) != "" {
+		rawAPI := fmt.Sprintf(
+			"%s?auth=%s&fileid=%s&forcedownload=1",
+			d.apiURL("/getfilelink"),
+			d.AuthCode,
+			fileID,
+		)
+		return &model.Link{
+			URL: rawAPI,
+			Header: http.Header{
+				"Accept":     []string{"application/json"},
+				"Origin":     []string{pcloudOrigin},
+				"Referer":    []string{pcloudReferer},
+				"User-Agent": []string{d.userAgent()},
+			},
+		}, nil
+	}
+
+	// Jika DownProxyUrl kosong (Native Proxy /p/* atau akses lokal), eksekusi langsung di Go
 	var resp GetFileLinkResp
 	_, err := d.newRequest().
 		SetContext(ctx).

@@ -28,6 +28,7 @@ var _ driver.IRootId = Addition{}
 var config = driver.Config{
 	Name:        "pCloud V2",
 	LocalSort:   false,
+	OnlyProxy:   true,
 	NoUpload:    true,
 	DefaultRoot: "0",
 	CheckStatus: true,
